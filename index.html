@@ -620,6 +620,9 @@ html[data-legacy-view="1"] body>#legacy-loader{display:flex!important}
 
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+<style>
+.uq-month-picker{min-width:0}.uq-month-picker>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;background:#fff;border:1px solid #d6e6dd;border-radius:12px;padding:12px 13px;color:#263e36;font-size:13px;font-weight:750}.uq-month-picker>summary::-webkit-details-marker{display:none}.uq-month-picker>summary:focus-visible{outline:2px solid #19b69d}.uq-month-panel{margin-top:8px;border:1px solid #dce9e0;background:#fff;padding:12px;border-radius:13px}.uq-month-year{display:flex;gap:7px;margin-bottom:10px}.uq-month-year select{min-width:0;padding:8px 11px;font-weight:700}.uq-month-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.uq-month-option{display:flex;align-items:center;gap:5px;min-width:0;margin:0!important;padding:8px 5px;border:1px solid #e2ebe4;border-radius:9px;background:#fff;cursor:pointer;font-size:11px!important;font-weight:650!important}.uq-month-option.selected{background:#e5f4eb;border-color:#b4d7c3;color:#28654b}.uq-month-option input{width:15px;height:15px;margin:0;flex:0 0 15px;accent-color:#168b73}.uq-month-option span{overflow-wrap:anywhere}.uq-month-shortcuts,.uq-month-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.uq-month-chips button{background:#e3f2e9;color:#326750;padding:6px 8px;border-radius:8px;font-weight:700;font-size:11px}.uq-lesson-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.uq-lesson-stats.has-money{grid-template-columns:repeat(5,minmax(0,1fr))}.uq-lesson-stats .stat-box strong{font-size:clamp(18px,1.7vw,27px);overflow-wrap:anywhere}.uq-net-stat{background:#eef8f2;border-color:#dceee3}.uq-net-stat strong{color:#287c5c}.uq-money-note{font-size:11px;color:#788b80;margin:-10px 0 16px;line-height:1.5}@media(max-width:1120px){.uq-lesson-stats.has-money{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:620px){.uq-lesson-stats.has-money{grid-template-columns:repeat(2,minmax(0,1fr))}.uq-lesson-stats.has-money .uq-net-stat{grid-column:1/-1}.uq-month-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 <div id="landing">
@@ -656,7 +659,7 @@ icons.financeiro='<path d="M3 3v18h18"/><path d="m6 15 4-4 3 2 5-7"/><path d="M1
 icons.pessoas='<circle cx="9" cy="8" r="3"/><path d="M3 20v-2c0-3 3-5 6-5s6 2 6 5v2"/><path d="M17 7h6M20 4v6"/>';
 icons.calendario='<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/><path d="m9 16 2 2 4-4"/>';
 const navs=[['home','Início'],['pessoas','Pessoas e acessos'],['aulas','Aulas'],['calendario','Calendário'],['tarefas','Tarefas'],['simulados','Simulados'],['plano','Plano de estudos'],['materiais','Materiais'],['ifes','IFES'],['financeiro','Financeiro']];
-const state={viewMode:'student',financeRecords:{},financeLoaded:false,financeLoadError:false,financeFrom:'',financeTo:'',financeMonth:'',financeStudent:'all',financeTeacher:'all',financeStatus:'all',ifesDetail:'',auth:null,db:null,user:null,profile:null,demo:false,section:'home',target:'all',teacherTargetCache:'all',users:[],aulas:[],simulados:[],resultados:[],plano:[],listeners:[],quiz:null,quizAnswers:{},quizIndex:0,review:null,viewFilter:'all',search:'',planFilter:'todas',teacherSimPanel:'lista',calendarView:'week',calendarDate:'',calendarTeacher:'all',calendarStatus:'all',calendarSearch:'',calendarFocusDay:'',loading:false,materiais:[],materialFilter:'todos',materialSearch:'',storage:null,uploading:false,lessonTeacher:'all',lessonStudents:[],financeStudents:[],uqMultiOpen:'',lessonFrom:'',lessonTo:'',lessonMonth:'',taskSearch:'',taskFilter:'all',avatarUrl:'',avatarCacheKey:'',ifesAccess:{},ifesAccessLoaded:false,ifesProgress:{},ifesSubject:'portugues',ifesOpenUnits:{'portugues-01':true},ifesManage:false,ifesStudentSearch:'',ifesQuery:'',ifesPendingOnly:false,ifesProgressUid:'',ifesProgressUnsub:null};
+const state={viewMode:'student',financeRecords:{},financeLoaded:false,financeLoadError:false,financeFrom:'',financeTo:'',financeMonth:'',financeMonths:[],financePeriodYear:null,financePeriodOpen:false,financeStudent:'all',financeTeacher:'all',financeStatus:'all',ifesDetail:'',auth:null,db:null,user:null,profile:null,demo:false,section:'home',target:'all',teacherTargetCache:'all',users:[],aulas:[],simulados:[],resultados:[],plano:[],listeners:[],quiz:null,quizAnswers:{},quizIndex:0,review:null,viewFilter:'all',search:'',planFilter:'todas',teacherSimPanel:'lista',calendarView:'week',calendarDate:'',calendarTeacher:'all',calendarStatus:'all',calendarSearch:'',calendarFocusDay:'',loading:false,materiais:[],materialFilter:'todos',materialSearch:'',storage:null,uploading:false,lessonTeacher:'all',lessonStudents:[],financeStudents:[],uqMultiOpen:'',lessonFrom:'',lessonTo:'',lessonMonth:'',lessonMonths:[],lessonPeriodYear:null,lessonPeriodOpen:false,taskSearch:'',taskFilter:'all',avatarUrl:'',avatarCacheKey:'',ifesAccess:{},ifesAccessLoaded:false,ifesProgress:{},ifesSubject:'portugues',ifesOpenUnits:{'portugues-01':true},ifesManage:false,ifesStudentSearch:'',ifesQuery:'',ifesPendingOnly:false,ifesProgressUid:'',ifesProgressUnsub:null};
 const $=id=>document.getElementById(id);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const escapeAttr=esc;
@@ -780,55 +783,76 @@ function uqPeriodMonthName(value){
  if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(value||''))return '';
  return `${UQ_MONTH_NAMES[Number(value.slice(5))-1]} de ${value.slice(0,4)}`;
 }
-function uqPeriodOptions(selected){
- const currentYear=new Date().getFullYear(),years=new Set();
- for(let y=currentYear-2;y<=currentYear+2;y++)years.add(y);
- state.aulas.forEach(a=>{const key=lessonDateValue(a);if(/^\d{4}-\d{2}-\d{2}$/.test(key))years.add(Number(key.slice(0,4)))});
- if(/^\d{4}-\d{2}$/.test(selected||''))years.add(Number(selected.slice(0,4)));
- return [...years].sort((a,b)=>b-a).map(y=>`<optgroup label="${y}">${Array.from({length:12},(_,i)=>{
-  const key=`${y}-${String(12-i).padStart(2,'0')}`;
-  return `<option value="${key}" ${selected===key?'selected':''}>${uqPeriodMonthName(key)}</option>`;
- }).join('')}</optgroup>`).join('');
+function uqPeriodKeys(kind){return state[`${kind}Months`]||[];}
+function uqPeriodKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;}
+function uqPeriodMatches(kind,day){
+ const keys=uqPeriodKeys(kind),from=state[`${kind}From`],to=state[`${kind}To`];
+ if(keys.length)return !!day&&keys.includes(day.slice(0,7));
+ if(from&&to&&from>to)return false;
+ return (!from||(!!day&&day>=from))&&(!to||(!!day&&day<=to));
+}
+function uqPeriodLabel(kind){
+ const keys=uqPeriodKeys(kind),from=state[`${kind}From`],to=state[`${kind}To`];
+ if(keys.length)return keys.map(uqPeriodMonthName).join(' · ');
+ if(from&&to)return `${dateBR(from)} a ${dateBR(to)}`;
+ if(from)return `A partir de ${dateBR(from)}`;
+ if(to)return `Até ${dateBR(to)}`;
+ return 'Todos os meses';
 }
 function uqPeriodPicker(kind){
- const selected=kind==='finance'?state.financeMonth:state.lessonMonth;
- const from=kind==='finance'?state.financeFrom:state.lessonFrom;
- const to=kind==='finance'?state.financeTo:state.lessonTo;
- const id=kind==='finance'?'finance-month':'lesson-month';
- const full=selected?`${from.split('-').reverse().join('/')} a ${to.split('-').reverse().join('/')}`:'';
- return `<div class="uq-period-month"><label for="${id}">Mês e ano</label>
- <div class="uq-period-controls"><button type="button" class="uq-period-nav" data-action="uq-period-prev" data-kind="${kind}" aria-label="Mês anterior" title="Mês anterior">‹</button>
- <select id="${id}" aria-label="Filtrar pelo mês inteiro"><option value="" ${!selected?'selected':''}>Todos os meses</option>${uqPeriodOptions(selected)}</select>
- <button type="button" class="uq-period-nav" data-action="uq-period-next" data-kind="${kind}" aria-label="Próximo mês" title="Próximo mês">›</button></div>
- <p class="uq-period-help">${selected?`✓ Período completo: ${full}`:from||to?'Intervalo personalizado ativo.':'Selecione um mês para consultar todas as aulas do período.'}</p></div>`;
+ const keys=uqPeriodKeys(kind),year=state[`${kind}PeriodYear`]||Number(keys.at(-1)?.slice(0,4))||new Date().getFullYear();
+ const years=new Set([year]);const now=new Date().getFullYear();for(let y=now-2;y<=now+2;y++)years.add(y);
+ state.aulas.forEach(a=>{const day=lessonDateValue(a);if(day)years.add(Number(day.slice(0,4)))});
+ keys.forEach(k=>years.add(Number(k.slice(0,4))));
+ const title=keys.length===1?uqPeriodMonthName(keys[0]):keys.length?`${keys.length} meses selecionados`:'Todos os meses';
+ return `<div class="uq-period-month"><label>Meses e anos</label><details class="uq-month-picker" data-period-picker="${kind}" ${state[`${kind}PeriodOpen`]?'open':''}>
+ <summary aria-label="Selecionar um ou vários meses"><span>${esc(title)}</span><span>⌄</span></summary>
+ <div class="uq-month-panel"><div class="uq-month-year"><button type="button" class="uq-period-nav" data-period-year-step="-1" data-kind="${kind}" aria-label="Ano anterior">‹</button><select data-period-year="${kind}" aria-label="Ano de referência">${[...years].sort((a,b)=>b-a).map(y=>`<option value="${y}" ${y===year?'selected':''}>${y}</option>`).join('')}</select><button type="button" class="uq-period-nav" data-period-year-step="1" data-kind="${kind}" aria-label="Próximo ano">›</button></div>
+ <div class="uq-month-grid">${UQ_MONTH_NAMES.map((name,i)=>{const key=`${year}-${String(i+1).padStart(2,'0')}`;return `<label class="uq-month-option ${keys.includes(key)?'selected':''}"><input type="checkbox" data-period-month="${kind}" value="${key}" ${keys.includes(key)?'checked':''}><span>${name}</span></label>`}).join('')}</div>
+ <div class="uq-month-shortcuts"><button type="button" class="btn soft tiny" data-period-shortcut="1" data-kind="${kind}">Mês atual</button><button type="button" class="btn soft tiny" data-period-shortcut="3" data-kind="${kind}">Últimos 3 meses</button><button type="button" class="btn soft tiny" data-period-shortcut="6" data-kind="${kind}">Últimos 6 meses</button><button type="button" class="btn soft tiny" data-period-shortcut="year" data-kind="${kind}">Ano inteiro</button><button type="button" class="btn outline tiny" data-period-shortcut="all" data-kind="${kind}">Todos os meses</button><button type="button" class="btn primary tiny" data-period-done="${kind}">Concluir</button></div><p class="uq-period-help">Marque meses de qualquer ano. A seleção é aplicada imediatamente.</p></div></details>
+ ${keys.length?`<div class="uq-month-chips">${keys.map(k=>`<button type="button" data-period-remove="${k}" data-kind="${kind}" aria-label="Remover ${uqPeriodMonthName(k)}">${String(k.slice(5))}/${k.slice(0,4)} ×</button>`).join('')}</div>`:`<p class="uq-period-help">${state[`${kind}From`]||state[`${kind}To`]?'Intervalo personalizado ativo.':'Sem seleção: todos os meses.'}</p>`}</div>`;
 }
-function uqSetPeriodMonth(kind,value){
- if(kind!=='finance'&&kind!=='lesson')return;
- if(value&&!/^\d{4}-(0[1-9]|1[0-2])$/.test(value))return;
- const prefix=kind==='finance'?'finance':'lesson';
- state[`${prefix}Month`]=value;
- state[`${prefix}From`]=value?`${value}-01`:'';
- state[`${prefix}To`]=value?`${value}-${String(new Date(Number(value.slice(0,4)),Number(value.slice(5)),0).getDate()).padStart(2,'0')}`:'';
- render();
+function uqSetPeriodMonths(kind,keys){
+ if(!['lesson','finance'].includes(kind)||(kind==='finance'&&!financeViewer()))return;
+ state[`${kind}Months`]=[...new Set(keys.filter(k=>/^\d{4}-(0[1-9]|1[0-2])$/.test(k)))].sort();
+ state[`${kind}Month`]=state[`${kind}Months`].length===1?state[`${kind}Months`][0]:'';
+ state[`${kind}From`]='';state[`${kind}To`]='';render();
 }
+function uqSetPeriodMonth(kind,value){uqSetPeriodMonths(kind,value?[value]:[]);}
 function uqShiftPeriodMonth(kind,delta){
- if(kind!=='finance'&&kind!=='lesson')return;
- const chosen=(kind==='finance'?state.financeMonth:state.lessonMonth);
- const now=new Date();
- const current=chosen?new Date(Number(chosen.slice(0,4)),Number(chosen.slice(5))-1,1):new Date(now.getFullYear(),now.getMonth(),1);
- current.setMonth(current.getMonth()+delta);
- uqSetPeriodMonth(kind,`${current.getFullYear()}-${String(current.getMonth()+1).padStart(2,'0')}`);
+ const key=uqPeriodKeys(kind).at(-1),d=key?new Date(+key.slice(0,4),+key.slice(5)-1,1):new Date();d.setDate(1);d.setMonth(d.getMonth()+delta);uqSetPeriodMonths(kind,[uqPeriodKey(d)]);
 }
+function uqResetPeriodSelection(kind){state[`${kind}Months`]=[];state[`${kind}Month`]='';state[`${kind}PeriodOpen`]=false;}
+function uqLessonExtraMatches(a){
+ if(state.lessonTeacher!=='all'&&lessonTeacherMeta(a).key!==state.lessonTeacher)return false;
+ const search=state.search.trim().toLocaleLowerCase('pt-BR');
+ return !search||`${a.materia||''} ${a.conteudo||''} ${a.obs||''} ${a.studentName||userName(a.studentUid)||''} ${lessonTeacherMeta(a).name}`.toLocaleLowerCase('pt-BR').includes(search);
+}
+function uqLessonMoneyCards(data){
+ if(!financeViewer())return '';
+ const ready=state.financeLoaded&&!state.financeLoadError;
+ const totals=data.reduce((t,a)=>{const f=state.financeRecords?.[a.id];if(!f){t.missing++;return t;}const v=financeValue(a);t.valor+=Math.round(v.valor*100);t.repasse+=Math.round(v.repasse*100);return t;},{valor:0,repasse:0,missing:0});
+ const fmt=c=>ready?brl(c/100):'—';
+ return `<div class="stat-box"><span>Faturamento no filtro</span><strong>${fmt(totals.valor)}</strong></div><div class="stat-box"><span>Repasse no filtro</span><strong>${fmt(totals.repasse)}</strong></div><div class="stat-box uq-net-stat"><span>Valor líquido no filtro</span><strong>${fmt(totals.valor-totals.repasse)}</strong></div>`;
+}
+function uqLessonMoneyNote(data){
+ if(!financeViewer())return '';
+ if(state.financeLoadError)return '<p class="uq-money-note" role="status">Valores financeiros indisponíveis. Confira as permissões do Firebase.</p>';
+ if(!state.financeLoaded)return '<p class="uq-money-note" role="status">Carregando valores financeiros…</p>';
+ const missing=data.filter(a=>!state.financeRecords?.[a.id]).length;
+ return `<p class="uq-money-note">Totais dos valores cadastrados nas aulas do filtro; não confirmam pagamento.${missing?` ${missing} aula(s) sem lançamento financeiro, não incluída(s) na soma.`:''}</p>`;
+}
+
 function uqPeriodCustom(kind){
  const from=kind==='finance'?state.financeFrom:state.lessonFrom;
  const to=kind==='finance'?state.financeTo:state.lessonTo;
  const month=kind==='finance'?state.financeMonth:state.lessonMonth;
  const a=kind==='finance'?'finance-from':'lesson-date-from';
  const b=kind==='finance'?'finance-to':'lesson-date-to';
- return `<details class="uq-period-custom" ${!month&&(from||to)?'open':''}><summary>Intervalo personalizado (datas específicas)</summary>
+ return `<details class="uq-period-custom" ${!uqPeriodKeys(kind).length&&(from||to)?'open':''}><summary>Intervalo personalizado (datas específicas)</summary>
  <div class="uq-period-custom-fields"><div class="field"><label for="${a}">Data inicial</label><input type="date" id="${a}" value="${escapeAttr(from)}"></div>
  <div class="field"><label for="${b}">Data final</label><input type="date" id="${b}" value="${escapeAttr(to)}"></div></div>
- <p class="uq-period-custom-note">Ao alterar uma data, o filtro mensal é desativado para permitir o intervalo escolhido.</p></details>`;
+ <p class="uq-period-custom-note">Ao alterar uma data, a seleção de meses é limpa para aplicar somente o intervalo escolhido.</p></details>`;
 }
 
 function aulas(){
@@ -843,16 +867,7 @@ function aulas(){
   });
   const professors=[...professorOptions.entries()].sort((a,b)=>a[1].localeCompare(b[1],'pt-BR'));
   const periodInvalid=!!(state.lessonFrom&&state.lessonTo&&state.lessonFrom>state.lessonTo);
-  const search=state.search.trim().toLocaleLowerCase('pt-BR');
-  const data=base.filter(a=>{
-    if(state.lessonTeacher!=='all'&&lessonTeacherMeta(a).key!==state.lessonTeacher)return false;
-    const day=lessonDateValue(a);
-    if(periodInvalid)return false;
-    if(state.lessonFrom&&(!day||day<state.lessonFrom))return false;
-    if(state.lessonTo&&(!day||day>state.lessonTo))return false;
-    if(search&&!`${a.materia||''} ${a.conteudo||''} ${a.obs||''} ${a.studentName||userName(a.studentUid)||''} ${lessonTeacherMeta(a).name}`.toLocaleLowerCase('pt-BR').includes(search))return false;
-    return true;
-  }).sort((a,b)=>`${lessonDateValue(b)}${b.inicio||''}`.localeCompare(`${lessonDateValue(a)}${a.inicio||''}`));
+  const data=base.filter(a=>uqPeriodMatches('lesson',lessonDateValue(a))&&uqLessonExtraMatches(a)).sort((a,b)=>`${lessonDateValue(b)}${b.inicio||''}`.localeCompare(`${lessonDateValue(a)}${a.inicio||''}`));
   const totalMinutes=data.reduce((n,a)=>n+num(a.dur||dur(a.inicio,a.fim)),0);
   const studentChoices=state.users.filter(u=>u.role==='student'&&!u.mergedInto&&!u.hiddenMerged&&(owner()||linked(u.id))).sort((a,b)=>(a.name||'').localeCompare(b.name||'','pt-BR'));
   const filters=`<div class="uq-period-panel uq-period-area-lessons">${uqPeriodPicker('lesson')}${uqPeriodCustom('lesson')}</div>
@@ -860,8 +875,8 @@ function aulas(){
     ${teacher()?`<div class="field"><label for="lesson-teacher-filter">Professor</label><select id="lesson-teacher-filter" aria-label="Filtrar por professor"><option value="all">Todos os professores</option>${professors.map(([key,name])=>`<option value="${escapeAttr(key)}" ${state.lessonTeacher===key?'selected':''}>${esc(name)}</option>`).join('')}</select></div>
     <div class="field"><label>Alunos</label>${uqStudentPicker('lesson',studentChoices,lessonSelected)}</div>`:''}
   </div><div class="lesson-filters-footer"><div class="lesson-filter-summary" aria-live="polite">${periodInvalid?'A data inicial não pode ser posterior à data final.':`${data.length} ${data.length===1?'aula encontrada':'aulas encontradas'} · ${fmtDur(totalMinutes)} no período selecionado`}</div><button type="button" class="btn soft tiny lesson-filter-reset" data-action="reset-lesson-filters">Limpar filtros</button></div>`;
-  return `<div class="section-head"><div><div class="eyebrow">DIÁRIO DA JORNADA</div><h2>Minhas aulas <span style="color:#8ab79a">✎</span></h2><p>O que aprendemos e o que vem pela frente, sem complicação.</p></div>${teacher()?`<div class="uq-header-actions">${financeViewer()?'<button class="btn soft" data-action="monthly-report">↓ PDF mensal</button>':''}<button class="btn primary" data-action="new-lesson">+ Registrar aula</button></div>`:''}</div>
-  <div class="grid-stats" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="stat-box"><span>Aulas no filtro</span><strong>${data.length}</strong></div><div class="stat-box"><span>Tempo no filtro</span><strong>${fmtDur(totalMinutes)}</strong></div></div>
+  return `<div class="section-head"><div><div class="eyebrow">DIÁRIO DA JORNADA</div><h2>Minhas aulas <span style="color:#8ab79a">✎</span></h2><p>O que aprendemos e o que vem pela frente, sem complicação.</p></div>${teacher()?`<div class="uq-header-actions">${financeViewer()?'<button class="btn soft" data-action="monthly-report">↓ Exportar PDF</button>':''}<button class="btn primary" data-action="new-lesson">+ Registrar aula</button></div>`:''}</div>
+  <div class="grid-stats uq-lesson-stats ${financeViewer()?'has-money':''}"><div class="stat-box"><span>Aulas no filtro</span><strong>${data.length}</strong></div><div class="stat-box"><span>Tempo no filtro</span><strong>${fmtDur(totalMinutes)}</strong></div>${uqLessonMoneyCards(data)}</div>${uqLessonMoneyNote(data)}
   <div class="card"><div class="card-header"><h3>Histórico de aulas</h3><input id="lesson-search" type="search" class="search-input" value="${escapeAttr(state.search)}" placeholder="Buscar aula ou conteúdo..." aria-label="Buscar aulas"></div>
   ${filters}
   <div class="list-cards">${data.length?data.map(a=>{let dd=dateShort(lessonDateValue(a));let prof=lessonTeacherMeta(a).name;return `<div class="lesson-row"><div class="lesson-date"><b>${esc(dd.day)}</b><small>${esc(dd.month)}</small></div><div class="lesson-detail"><strong>${esc(a.materia||'Aula de estudos')}</strong><p>${esc(a.conteudo||a.obs||'Conteúdo não registrado.')}</p>${a.orientacao?`<div style="background:#fff9eb;border-radius:9px;padding:9px;margin:9px 0;font-size:11px;color:#96774f"><b>Próximo passo:</b> ${esc(a.orientacao)}</div>`:''}${a.observacoesImportantes||a.observacoes||a.obs?`<div class="lesson-observations"><b>Observações:</b> ${esc(a.observacoesImportantes||a.observacoes||a.obs)}</div>`:''}<div class="lesson-meta">${teacher()?`<span class="pill">${esc(a.studentName||userName(a.studentUid)||'Aluno')}</span>`:''}${prof!=='Professor não identificado'?`<span class="pill">${esc(prof)}</span>`:''}<span class="pill">${esc(a.inicio||'--:--')}–${esc(a.fim||'--:--')}</span>${a.desempenho?`<span class="pill success">Desempenho ${num(a.desempenho)}/5</span>`:''}${a.escola?`<span class="pill">🏫 ${esc(a.escola)}</span>`:''}${a.interesse?`<span class="pill">Interesse ${num(a.interesse)}/5</span>`:''}${a.autonomia?`<span class="pill">Autonomia ${num(a.autonomia)}/5</span>`:''}</div></div>${financeViewer()||teacher()&&canManage(a)?`<div class="lesson-side">${lessonFinanceSummary(a)}${teacher()&&canManage(a)?`<button class="btn soft tiny" data-action="edit-lesson" data-id="${escapeAttr(a.id)}" data-student="${escapeAttr(a.studentUid)}">Editar</button>`:''}</div>`:''}</div>`}).join(''):empty('📖',periodInvalid?'Confira as datas selecionadas':'Nenhuma aula encontrada',periodInvalid?'A data inicial precisa vir antes da data final.':'Altere os filtros para visualizar outros registros.')}</div></div>`;
@@ -956,7 +971,7 @@ function financePage(){
  if(!financeViewer())return '<div class="empty">Acesso restrito à administração.</div>';
  const rows=state.aulas.filter(visible).filter(a=>{
   const dt=lessonDateValue(a),t=lessonTeacherMeta(a).key;
-  return (!state.financeFrom||dt>=state.financeFrom)&&(!state.financeTo||dt<=state.financeTo)&&(!uqEffectiveStudents('finance').length||uqEffectiveStudents('finance').includes(String(a.studentUid)))&&(state.financeTeacher==='all'||t===state.financeTeacher)&&(state.financeStatus==='all'||(a.statusFinanceiro||'previsto')===state.financeStatus);
+  return uqPeriodMatches('finance',dt)&&(!uqEffectiveStudents('finance').length||uqEffectiveStudents('finance').includes(String(a.studentUid)))&&(state.financeTeacher==='all'||t===state.financeTeacher)&&(state.financeStatus==='all'||(a.statusFinanceiro||'previsto')===state.financeStatus);
  }).sort((a,b)=>lessonDateValue(b).localeCompare(lessonDateValue(a)));
  const totals=rows.reduce((m,a)=>{const f=financeValue(a);m.valor+=f.valor;m.repasse+=f.repasse;m.liquido+=f.liquido;m.comValores+=Boolean(state.financeRecords[a.id]);return m},{valor:0,repasse:0,liquido:0,comValores:0});
  const profMap=new Map();state.aulas.filter(visible).forEach(a=>{const t=lessonTeacherMeta(a);profMap.set(t.key,t.name)});
@@ -978,7 +993,7 @@ function financePage(){
 }
 function financeExport(){
  if(!financeViewer())return;
- const rows=state.aulas.filter(visible).filter(a=>{const dt=lessonDateValue(a);return (!state.financeFrom||dt>=state.financeFrom)&&(!state.financeTo||dt<=state.financeTo)&&(!uqEffectiveStudents('finance').length||uqEffectiveStudents('finance').includes(String(a.studentUid)))&&(state.financeTeacher==='all'||lessonTeacherMeta(a).key===state.financeTeacher)&&(state.financeStatus==='all'||(a.statusFinanceiro||'previsto')===state.financeStatus)});
+ const rows=state.aulas.filter(visible).filter(a=>{const dt=lessonDateValue(a);return uqPeriodMatches('finance',dt)&&(!uqEffectiveStudents('finance').length||uqEffectiveStudents('finance').includes(String(a.studentUid)))&&(state.financeTeacher==='all'||lessonTeacherMeta(a).key===state.financeTeacher)&&(state.financeStatus==='all'||(a.statusFinanceiro||'previsto')===state.financeStatus)});
  const enc=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
  const csv=['Data;Aluno;Professor;Materia;Status;Faturamento;Repasse;Liquido',...rows.map(a=>{const f=financeValue(a);return [lessonDateValue(a),a.studentName||userName(a.studentUid),lessonTeacherMeta(a).name,a.materia,a.statusFinanceiro||'previsto',f.valor.toFixed(2).replace('.',','),f.repasse.toFixed(2).replace('.',','),f.liquido.toFixed(2).replace('.',',')].map(enc).join(';')})].join('\r\n');
  const url=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='umquarto-financeiro-'+today()+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
@@ -2775,14 +2790,14 @@ document.addEventListener('submit',e=>{
 });
 
 // Delegação de eventos: nenhuma interpolação de valores do banco em JavaScript executável.
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action,id=b.dataset.id,student=b.dataset.student;try{switch(a){case'open-login':showAuth('login');break;case'register-tab':showAuth('register');break;case'login-tab':showAuth('login');break;case'back-landing':$('auth-screen').classList.add('hidden');$('landing').style.display='flex';break;case'demo':renderDemo('student');break;case'demo-teacher':renderDemo('teacher');break;case'switch-role':switchRole(id);break;case'finance-clear':state.financeFrom='';state.financeTo='';state.financeMonth='';state.financeStudent='all';state.financeStudents=[];state.financeTeacher='all';state.financeStatus='all';render();break;case'uq-period-prev':uqShiftPeriodMonth(b.dataset.kind,-1);break;case'uq-period-next':uqShiftPeriodMonth(b.dataset.kind,1);break;case'finance-export':financeExport();break;case'monthly-report':uqOpenMonthlyReport();break;case'finance-edit-lesson':if(financeViewer())lessonModal(state.aulas.find(x=>x.id===id&&x.studentUid===student));break;case'new-material':materialModal();break;case'sync-material-audiences':await syncMaterialAudiences();break;case'edit-material':materialModal(state.materiais.find(x=>x.id===id));break;case'read-material':readMaterial(id);break;case'open-material':await openMaterial(id);break;case'drive-preview':driveMaterialPreview(id);break;case'drive-open':driveMaterialAction(id,'view');break;case'drive-download':driveMaterialAction(id,'download');break;case'delete-material':await deleteMaterial(id);break;case'logout':if(state.demo){state.demo=false;state.viewMode='student';state.user=null;state.profile=null;$('app').style.display='none';$('landing').style.display='flex'}else{resetSubscriptions();await state.auth.signOut()}break;case'nav':section(id);break;case'close-modal':closeModal();break;case'reset-lesson-filters':state.lessonTeacher='all';state.target='all';state.lessonStudents=[];state.lessonFrom='';state.lessonTo='';state.lessonMonth='';state.search='';if(teacher())renderStudentPicker();render();break;case'new-lesson':lessonModal();break;case'edit-lesson':lessonModal(state.aulas.find(x=>x.id===id&&x.studentUid===student));break;case'new-mission':missionModal();break;case'edit-mission':missionModal(state.plano.find(x=>x.id===id&&x.studentUid===student));break;case'toggle-mission':await toggleMission(id,student);break;case'new-sim':simModal();break;case'sim-edit':simManager(id);break;case'edit-sim':simModal(state.simulados.find(s=>s.id===id));break;case'new-question':questionModal(state.simulados.find(s=>s.id===id));break;case'start-quiz':startQuiz(id);break;case'quit-quiz':if(confirm('Sair deste desafio? As respostas ainda não foram enviadas.')){state.quiz=null;render()}break;case'answer':state.quizAnswers[id]=b.dataset.value;render();break;case'quiz-back':if(state.quizIndex>0){const q=simQuestions(state.simulados.find(s=>s.id===state.quiz.simId))[state.quizIndex];if(q.tipo==='discursiva')state.quizAnswers[q.id]=$('discursive-answer')?.value||'';state.quizIndex--;render()}break;case'quiz-next':await quizNext();break;case'sim-tab':state.teacherSimPanel=id;render();break;case'uq-plan-clear-filters':state.target='all';state.planFilter='todas';if(teacher())renderStudentPicker();render();break;case'uq-plan-delete-all':uqPlanBulkDeleteModal();break;case'plan-tab':state.planFilter=id;render();break;case'review':state.review=state.resultados.find(r=>r.id===id&&r.studentUid===student);render();break;case'close-review':state.review=null;render();break;case'toggle-sim-status':{const sim=state.simulados.find(s=>s.id===id);if(sim&&teacher()&&(owner()||mine(sim))&&!state.demo){await state.db.ref(`simulados/${id}/status`).set(sim.status==='publicado'?'rascunho':'publicado');closeModal();toast('Status atualizado.')}}break;case'remove-question':if(confirm('Excluir esta questão?')&&!state.demo){await state.db.ref(`simulados/${b.dataset.sim}/questoes/${id}`).remove();closeModal();toast('Questão removida.')}break;case'delete-sim':if(confirm('Excluir este simulado? Os resultados enviados serão mantidos.')&&!state.demo){const s=state.simulados.find(x=>x.id===id);if(!s||!(owner()||mine(s)))return;await state.db.ref('simulados/'+id).remove();closeModal();toast('Simulado excluído.')}break;case'delete-lesson':if(confirm('Excluir esta aula?')&&!state.demo){const x=state.aulas.find(x=>x.id===id&&x.studentUid===student);if(!x||!canManage(x))return;await state.db.ref(`aulas/${student}/${id}`).remove();if(owner()){try{await state.db.ref(`financeiroAulas/${id}`).remove()}catch(e){console.warn('Financeiro privado: ',e)}}closeModal();toast('Aula excluída.')}break;case'delete-mission':if(confirm('Excluir esta missão?')&&!state.demo){const x=state.plano.find(x=>x.id===id&&x.studentUid===student);if(!x||!canManage(x))return;await state.db.ref(`checklist/${student}/${id}`).remove();closeModal();toast('Missão excluída.')}break;}}catch(err){console.error(err);toast(errorText(err),true)}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action,id=b.dataset.id,student=b.dataset.student;try{switch(a){case'open-login':showAuth('login');break;case'register-tab':showAuth('register');break;case'login-tab':showAuth('login');break;case'back-landing':$('auth-screen').classList.add('hidden');$('landing').style.display='flex';break;case'demo':renderDemo('student');break;case'demo-teacher':renderDemo('teacher');break;case'switch-role':switchRole(id);break;case'finance-clear':state.financeFrom='';state.financeTo='';uqResetPeriodSelection('finance');state.financeStudent='all';state.financeStudents=[];state.financeTeacher='all';state.financeStatus='all';render();break;case'uq-period-prev':uqShiftPeriodMonth(b.dataset.kind,-1);break;case'uq-period-next':uqShiftPeriodMonth(b.dataset.kind,1);break;case'finance-export':financeExport();break;case'monthly-report':uqOpenMonthlyReport();break;case'finance-edit-lesson':if(financeViewer())lessonModal(state.aulas.find(x=>x.id===id&&x.studentUid===student));break;case'new-material':materialModal();break;case'sync-material-audiences':await syncMaterialAudiences();break;case'edit-material':materialModal(state.materiais.find(x=>x.id===id));break;case'read-material':readMaterial(id);break;case'open-material':await openMaterial(id);break;case'drive-preview':driveMaterialPreview(id);break;case'drive-open':driveMaterialAction(id,'view');break;case'drive-download':driveMaterialAction(id,'download');break;case'delete-material':await deleteMaterial(id);break;case'logout':if(state.demo){state.demo=false;state.viewMode='student';state.user=null;state.profile=null;$('app').style.display='none';$('landing').style.display='flex'}else{resetSubscriptions();await state.auth.signOut()}break;case'nav':section(id);break;case'close-modal':closeModal();break;case'reset-lesson-filters':state.lessonTeacher='all';state.target='all';state.lessonStudents=[];state.lessonFrom='';state.lessonTo='';uqResetPeriodSelection('lesson');state.search='';if(teacher())renderStudentPicker();render();break;case'new-lesson':lessonModal();break;case'edit-lesson':lessonModal(state.aulas.find(x=>x.id===id&&x.studentUid===student));break;case'new-mission':missionModal();break;case'edit-mission':missionModal(state.plano.find(x=>x.id===id&&x.studentUid===student));break;case'toggle-mission':await toggleMission(id,student);break;case'new-sim':simModal();break;case'sim-edit':simManager(id);break;case'edit-sim':simModal(state.simulados.find(s=>s.id===id));break;case'new-question':questionModal(state.simulados.find(s=>s.id===id));break;case'start-quiz':startQuiz(id);break;case'quit-quiz':if(confirm('Sair deste desafio? As respostas ainda não foram enviadas.')){state.quiz=null;render()}break;case'answer':state.quizAnswers[id]=b.dataset.value;render();break;case'quiz-back':if(state.quizIndex>0){const q=simQuestions(state.simulados.find(s=>s.id===state.quiz.simId))[state.quizIndex];if(q.tipo==='discursiva')state.quizAnswers[q.id]=$('discursive-answer')?.value||'';state.quizIndex--;render()}break;case'quiz-next':await quizNext();break;case'sim-tab':state.teacherSimPanel=id;render();break;case'uq-plan-clear-filters':state.target='all';state.planFilter='todas';if(teacher())renderStudentPicker();render();break;case'uq-plan-delete-all':uqPlanBulkDeleteModal();break;case'plan-tab':state.planFilter=id;render();break;case'review':state.review=state.resultados.find(r=>r.id===id&&r.studentUid===student);render();break;case'close-review':state.review=null;render();break;case'toggle-sim-status':{const sim=state.simulados.find(s=>s.id===id);if(sim&&teacher()&&(owner()||mine(sim))&&!state.demo){await state.db.ref(`simulados/${id}/status`).set(sim.status==='publicado'?'rascunho':'publicado');closeModal();toast('Status atualizado.')}}break;case'remove-question':if(confirm('Excluir esta questão?')&&!state.demo){await state.db.ref(`simulados/${b.dataset.sim}/questoes/${id}`).remove();closeModal();toast('Questão removida.')}break;case'delete-sim':if(confirm('Excluir este simulado? Os resultados enviados serão mantidos.')&&!state.demo){const s=state.simulados.find(x=>x.id===id);if(!s||!(owner()||mine(s)))return;await state.db.ref('simulados/'+id).remove();closeModal();toast('Simulado excluído.')}break;case'delete-lesson':if(confirm('Excluir esta aula?')&&!state.demo){const x=state.aulas.find(x=>x.id===id&&x.studentUid===student);if(!x||!canManage(x))return;await state.db.ref(`aulas/${student}/${id}`).remove();if(owner()){try{await state.db.ref(`financeiroAulas/${id}`).remove()}catch(e){console.warn('Financeiro privado: ',e)}}closeModal();toast('Aula excluída.')}break;case'delete-mission':if(confirm('Excluir esta missão?')&&!state.demo){const x=state.plano.find(x=>x.id===id&&x.studentUid===student);if(!x||!canManage(x))return;await state.db.ref(`checklist/${student}/${id}`).remove();closeModal();toast('Missão excluída.')}break;}}catch(err){console.error(err);toast(errorText(err),true)}});
 document.addEventListener('submit',e=>{const f=e.target;e.preventDefault();if(f.getAttribute('id')==='login-form')return login(e);if(f.getAttribute('id')==='register-form')return register(e);if(f.getAttribute('id')==='form-lesson')return writeLesson(f);if(f.getAttribute('id')==='form-mission')return writeMission(f);if(f.getAttribute('id')==='uq-plan-delete-form')return uqPlanBulkDelete(f);if(f.getAttribute('id')==='form-sim')return writeSim(f);if(f.getAttribute('id')==='form-question')return writeQuestion(f);if(f.getAttribute('id')==='form-material')return saveMaterial(f);if(f.getAttribute('id')==='form-change-password'){const v=Object.fromEntries(new FormData(f).entries());if(v.pass!==v.confirm)return toast('As senhas não coincidem.',true);(async()=>{try{await state.user.updatePassword(v.pass);await state.db.ref(`users/${uid()}`).update({mustChangePassword:false,passwordChangedAt:Date.now()});state.profile.mustChangePassword=false;closeModal();connectData();shell()}catch(e){toast(errorText(e),true)}})()}});
 document.addEventListener('input',e=>{if(e.target.id==='material-audience-search'){const q=materialSchoolKey(e.target.value);document.querySelectorAll('#material-audience-list [data-material-student]').forEach(el=>{el.hidden=!materialSchoolKey(el.textContent).includes(q)});return;}if(['lesson-value','lesson-transfer'].includes(e.target.id))showFinancePreview();if(e.target.id==='materials-search'){state.materialSearch=e.target.value;const pos=e.target.selectionStart;render();const next=$('materials-search');if(next){next.focus();next.setSelectionRange(pos,pos)}return;}if(e.target.id==='lesson-search'||e.target.id==='sim-search'){state.search=e.target.value;let start=e.target.selectionStart;render();const item=$(e.target.id);if(item){item.focus();item.setSelectionRange(start,start)}}});
-document.addEventListener('change',e=>{const fin={ 'finance-from':'financeFrom','finance-to':'financeTo','finance-student':'financeStudent','finance-teacher':'financeTeacher','finance-status':'financeStatus'};if(fin[e.target.id]){if(!financeViewer())return;state[fin[e.target.id]]=e.target.value;if(e.target.id==='finance-from'||e.target.id==='finance-to')state.financeMonth='';render();return}if(e.target.id==='finance-month'){if(financeViewer())uqSetPeriodMonth('finance',e.target.value);return}if(e.target.id==='lesson-month'){uqSetPeriodMonth('lesson',e.target.value);return}if(e.target.id==='material-type')updateMaterialFormFields();if(e.target.id==='material-audience-mode'||e.target.matches('input[name=audStudent],input[name=audSchool]')||e.target.id==='material-audience-single')updateMaterialAudienceForm();if(e.target.id==='materials-filter'){state.materialFilter=e.target.value;render()}if(e.target.id==='student-picker'){state.target=e.target.value;state.lessonStudents=[];connectIfesProgress();render()}
+document.addEventListener('change',e=>{const fin={ 'finance-from':'financeFrom','finance-to':'financeTo','finance-student':'financeStudent','finance-teacher':'financeTeacher','finance-status':'financeStatus'};if(fin[e.target.id]){if(!financeViewer())return;state[fin[e.target.id]]=e.target.value;if(e.target.id==='finance-from'||e.target.id==='finance-to')uqResetPeriodSelection('finance');render();return}if(e.target.id==='finance-month'){if(financeViewer())uqSetPeriodMonth('finance',e.target.value);return}if(e.target.id==='lesson-month'){uqSetPeriodMonth('lesson',e.target.value);return}if(e.target.id==='material-type')updateMaterialFormFields();if(e.target.id==='material-audience-mode'||e.target.matches('input[name=audStudent],input[name=audSchool]')||e.target.id==='material-audience-single')updateMaterialAudienceForm();if(e.target.id==='materials-filter'){state.materialFilter=e.target.value;render()}if(e.target.id==='student-picker'){state.target=e.target.value;state.lessonStudents=[];connectIfesProgress();render()}
  if(e.target.id==='uq-plan-student'){state.target=e.target.value;if(teacher())renderStudentPicker();render()}if(e.target.id==='lesson-student-filter'){state.target=e.target.value;if(teacher())renderStudentPicker();render()}
  if(e.target.id==='lesson-teacher-filter'){state.lessonTeacher=e.target.value;render()}
- if(e.target.id==='lesson-date-from'){state.lessonFrom=e.target.value;state.lessonMonth='';render()}
- if(e.target.id==='lesson-date-to'){state.lessonTo=e.target.value;state.lessonMonth='';render()}if(e.target.id==='uq-mission-student'){const hint=$('uq-mission-audience-hint');if(hint)hint.textContent=e.target.value==='all'?`A missão será criada para ${uqPlanStudents().length} aluno(s), com progresso individual.`:'Apenas o aluno selecionado receberá esta missão.';}if(e.target.id==='question-type'){const disc=e.target.value==='discursiva';$('objective-inputs')?.classList.toggle('hidden',disc);$('discursive-inputs')?.classList.toggle('hidden',!disc)}});
+ if(e.target.id==='lesson-date-from'){state.lessonFrom=e.target.value;uqResetPeriodSelection('lesson');render()}
+ if(e.target.id==='lesson-date-to'){state.lessonTo=e.target.value;uqResetPeriodSelection('lesson');render()}if(e.target.id==='uq-mission-student'){const hint=$('uq-mission-audience-hint');if(hint)hint.textContent=e.target.value==='all'?`A missão será criada para ${uqPlanStudents().length} aluno(s), com progresso individual.`:'Apenas o aluno selecionado receberá esta missão.';}if(e.target.id==='question-type'){const disc=e.target.value==='discursiva';$('objective-inputs')?.classList.toggle('hidden',disc);$('discursive-inputs')?.classList.toggle('hidden',!disc)}});
 $('modal-cover').addEventListener('click',e=>{if(e.target===$('modal-cover')&&!state.profile?.mustChangePassword)closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('modal-cover').classList.contains('open')&&!state.profile?.mustChangePassword)closeModal()});
 
@@ -2989,13 +3004,13 @@ function uqReportCandidates(){
 function uqOpenMonthlyReport(){
   if(!financeViewer())return toast('Relatorios com cobranca sao exclusivos do Paulo.',true);
   const selected=uqEffectiveStudents(state.section==='financeiro'?'finance':'lesson');
-  const stamp=new Date();const selectedMonth=state.section==='financeiro'?state.financeMonth:state.lessonMonth;const month=selectedMonth||`${stamp.getFullYear()}-${String(stamp.getMonth()+1).padStart(2,'0')}`;
+  const reportScope=state.section==='financeiro'?'finance':'lesson';const periodLabel=uqPeriodLabel(reportScope);
   // Ao filtrar um periodo, o primeiro mes nao se torna obrigatorio; usuario confirma a competencia no formulario.
   const students=uqReportCandidates();
-  modal(`<span class="eyebrow">UM QUARTO · RELATORIO MENSAL</span><h2>Relatorio e cobranca</h2>
-  <p class="uq-report-sub">Escolha o mes e um ou varios alunos. O documento gera uma pagina individual por aluno, sem repasses ou valor liquido.</p>
+  modal(`<span class="eyebrow">UM QUARTO · RELATÓRIO DE AULAS</span><h2>Relatorio e cobranca</h2>
+  <p class="uq-report-sub">O documento utiliza o período e os filtros atuais de professor, busca ou status, com um relatório individual por aluno, sem repasses ou valor líquido.</p>
   <form id="uq-month-form">
-   <div class="field"><label for="uq-report-month">Mes de referencia</label><input id="uq-report-month" type="month" required value="${month}"></div>
+   <div class="field"><label>Período atual</label><div class="uq-report-warning">${esc(periodLabel)}</div></div><div class="field"><label for="uq-report-month">Outro mês de referência (opcional)</label><input id="uq-report-month" type="month"><p class="field-note">Deixe vazio para usar o período selecionado no histórico.</p></div>
    <div class="field"><label>Alunos (selecione um ou mais)</label><div class="uq-report-students">
    ${students.map(u=>`<label class="uq-report-student"><input type="checkbox" name="student" value="${escapeAttr(u.id)}" ${selected.includes(u.id)?'checked':''}><span>${esc(u.name||u.email||'Aluno')}</span></label>`).join('')||'<p>Nenhum aluno disponivel.</p>'}
    </div></div>
@@ -3011,20 +3026,22 @@ function uqPrintMonthlyReport(form){
   const studentIds=[...form.querySelectorAll('input[name="student"]:checked')].map(x=>x.value);
   if(!studentIds.length)return toast('Selecione pelo menos um aluno para gerar o relatorio.',true);
   const month=form.querySelector('#uq-report-month')?.value||'';
-  if(!/^\d{4}-\d{2}$/.test(month))return toast('Informe o mes de referencia.',true);
+  if(month&&!/^\d{4}-(0[1-9]|1[0-2])$/.test(month))return toast('Informe um mês válido.',true);
+  const scope=state.section==='financeiro'?'finance':'lesson';
+  if(!month&&state[`${scope}From`]&&state[`${scope}To`]&&state[`${scope}From`]>state[`${scope}To`])return toast('Corrija o intervalo de datas antes de exportar.',true);
   const kind=form.querySelector('#uq-report-kind')?.value||'both';
   const due=form.querySelector('#uq-report-due')?.value||'';
   const note=form.querySelector('#uq-report-notes')?.value?.trim()||'';
   const currentStudents=uqReportCandidates();
   const approved=studentIds.filter(id=>currentStudents.some(u=>u.id===id));
   if(approved.length!==studentIds.length)return toast('Um dos alunos nao esta disponivel.',true);
-  if(!state.financeLoaded&&!state.demo)return toast('Os dados financeiros ainda nao foram carregados. Aguarde ou verifique a conexao.',true);
+  if(kind!=='pedagogical'&&(!state.financeLoaded||state.financeLoadError))return toast('Os dados financeiros não estão disponíveis. Verifique a conexão e as permissões.',true);
   const logo=document.querySelector('#landing .brand-logo')?.src||document.querySelector('.brand-logo')?.src||'';
-  const monthName=new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric'}).format(new Date(month+'-02T12:00:00'));
+  const monthName=month?uqPeriodMonthName(month):uqPeriodLabel(scope);
   const issued=new Date().toLocaleDateString('pt-BR');
   const pages=approved.map(studentUid=>{
     const person=currentStudents.find(x=>x.id===studentUid)||{};
-    const aulas=state.aulas.filter(a=>a.studentUid===studentUid && lessonDateValue(a).slice(0,7)===month).sort((a,b)=>lessonDateValue(a).localeCompare(lessonDateValue(b)));
+    const aulas=state.aulas.filter(visible).filter(a=>String(a.studentUid)===studentUid&&(month?lessonDateValue(a).slice(0,7)===month:uqPeriodMatches(scope,lessonDateValue(a)))&&(scope==='lesson'?uqLessonExtraMatches(a):(state.financeTeacher==='all'||lessonTeacherMeta(a).key===state.financeTeacher)&&(state.financeStatus==='all'||(a.statusFinanceiro||'previsto')===state.financeStatus))).sort((a,b)=>lessonDateValue(a).localeCompare(lessonDateValue(b)));
     const minutes=aulas.reduce((n,a)=>n+num(a.dur||dur(a.inicio,a.fim)),0);
     const grades=aulas.map(a=>Number(a.desempenho)).filter(x=>x>=1&&x<=5);
     const interests=aulas.map(a=>Number(a.interesse)).filter(x=>x>=1&&x<=5);
@@ -3039,13 +3056,13 @@ function uqPrintMonthlyReport(form){
     const financialComplete=values.confirmed===aulas.length;
     const rows=aulas.map(a=>`<tr><td>${esc(dateBR(lessonDateValue(a)))}</td><td>${esc(a.materia||'Aula')}</td><td>${esc(lessonTeacherMeta(a).name)}</td><td>${esc(a.conteudo||'')}</td><td class="num">${brl(Number(financeValue(a).valor)||0)}</td></tr>`).join('');
     const smallList=(items,placeholder)=>items.length?'<ul>'+items.map(t=>`<li>${esc(t)}</li>`).join('')+'</ul>':`<p class="light">${esc(placeholder)}</p>`;
-    return `<section class="page"><header class="report-head"><img src="${escapeAttr(logo)}" alt="Um Quarto"><span>RELATORIO MENSAL · ${esc(monthName)}</span></header>
+    return `<section class="page"><header class="report-head"><img src="${escapeAttr(logo)}" alt="Um Quarto"><span>RELATÓRIO · ${esc(monthName)}</span></header>
       <h1>${kind==='billing'?'Demonstrativo de aulas':kind==='pedagogical'?'Acompanhamento pedagogico':'Resumo de estudos e demonstrativo'}</h1><p class="subline">Estudante: <b>${esc(person.name||person.email||'Aluno')}</b> · Escola: ${esc(studentsSchool)} · Emissao: ${issued}</p>
       ${kind!=='billing'?`<div class="summary"><div><span>Aulas</span><b>${aulas.length}</b></div><div><span>Carga horaria</span><b>${esc(fmtDur(minutes))}</b></div><div><span>Interesse medio</span><b>${avg(interests)}</b></div><div><span>Autonomia media</span><b>${avg(autonomies)}</b></div></div>
-      <h2>Aprendizagem do mes</h2><p><b>Disciplinas:</b> ${esc(subjects)}</p><p><b>Desempenho medio:</b> ${avg(grades)}</p>
+      <h2>Aprendizagem do período</h2><p><b>Disciplinas:</b> ${esc(subjects)}</p><p><b>Desempenho medio:</b> ${avg(grades)}</p>
       <div class="two"><div><h3>Conteudos trabalhados</h3>${smallList(content,'Sem registros de conteudo.')}</div><div><h3>Orientacoes para continuar</h3>${smallList(next,'Sem orientacoes especificas registradas.')}</div></div>
       ${observations.length?`<div class="observations"><h3>Observacoes das aulas</h3>${smallList(observations,'')}</div>`:''}`:''}
-      ${kind!=='pedagogical'?`<h2>Demonstrativo do periodo</h2><table><thead><tr><th>Data</th><th>Materia</th><th>Professor</th><th>Conteudo</th><th class="num">Valor</th></tr></thead><tbody>${rows||'<tr><td colspan="5">Nenhuma aula registrada neste mes.</td></tr>'}</tbody></table><div class="total"><span>Valor das aulas registradas no periodo</span><b>${brl(values.total)}</b></div><p class="disclaimer">${financialComplete?'Valores com lancamentos financeiros cadastrados.':'Atenção: uma ou mais aulas ainda estao sem valor financeiro registrado. Confira antes de enviar.'} Este demonstrativo nao confirma pagamento nem desconta valores ja quitados.</p>${due?`<p><b>Vencimento informado:</b> ${esc(dateBR(due))}</p>`:''}`:''}
+      ${kind!=='pedagogical'?`<h2>Demonstrativo do periodo</h2><table><thead><tr><th>Data</th><th>Materia</th><th>Professor</th><th>Conteudo</th><th class="num">Valor</th></tr></thead><tbody>${rows||'<tr><td colspan="5">Nenhuma aula registrada neste período.</td></tr>'}</tbody></table><div class="total"><span>Valor das aulas registradas no periodo</span><b>${brl(values.total)}</b></div><p class="disclaimer">${financialComplete?'Valores com lancamentos financeiros cadastrados.':'Atenção: uma ou mais aulas ainda estao sem valor financeiro registrado. Confira antes de enviar.'} Este demonstrativo nao confirma pagamento nem desconta valores ja quitados.</p>${due?`<p><b>Vencimento informado:</b> ${esc(dateBR(due))}</p>`:''}`:''}
       ${note?`<div class="message"><b>Mensagem:</b> ${esc(note)}</div>`:''}
       <footer>UM QUARTO · Aprender com foco, crescer com constancia · Documento gerado por Paulo (administracao)</footer>
       </section>`;
@@ -3053,9 +3070,31 @@ function uqPrintMonthlyReport(form){
   const css=`@page{size:A4;margin:15mm}*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;color:#243944;background:#f0f5f1;margin:0;font-size:11px}.page{background:white;width:210mm;max-width:100%;min-height:277mm;margin:0 auto 14px;padding:17mm;page-break-after:always}.page:last-of-type{page-break-after:auto}.report-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dfe9e3;padding-bottom:15px;color:#1f9e8b;font-size:10px;font-weight:700;letter-spacing:.6px}.report-head img{max-width:155px;max-height:47px;object-fit:contain}h1{font-size:24px;line-height:1.2;margin:24px 0 8px;color:#1c3c44}h2{font-size:15px;color:#185e59;margin:23px 0 11px}h3{font-size:12px;color:#1e5651;margin:10px 0}p{line-height:1.5}.subline{color:#60786e;border-bottom:1px solid #eef2ee;padding-bottom:16px}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0}.summary>div{background:#f0f8f4;border:1px solid #dff0e7;padding:12px;border-radius:11px}.summary span{display:block;font-size:9px;color:#76918a;text-transform:uppercase}.summary b{display:block;font-size:17px;margin-top:5px;color:#134f48}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.two>div{border:1px solid #e5ece8;border-radius:10px;padding:8px 12px}ul{padding-left:18px}li{margin:5px 0;line-height:1.45}.light{color:#92a39b}.observations{border-left:3px solid #1ab59d;background:#f3f8f5;padding:8px 13px;margin-top:10px;border-radius:0 10px 10px 0}table{width:100%;border-collapse:collapse;font-size:9px}th{background:#edf7f2;color:#246258;text-align:left;padding:9px;border-bottom:1px solid #d4e5db}td{padding:9px;border-bottom:1px solid #e9eee9;vertical-align:top;overflow-wrap:anywhere}th.num,td.num{text-align:right;white-space:nowrap}.total{display:flex;justify-content:space-between;background:#eff8f4;padding:15px;border-radius:10px;margin-top:13px;color:#155a50;font-weight:700}.total b{font-size:17px}.disclaimer{font-size:9px;color:#718178}.message{border:1px solid #e6eee7;border-radius:9px;padding:12px;margin:14px 0;line-height:1.4}footer{border-top:1px solid #e2eae5;margin-top:26px;padding-top:12px;color:#8ca299;font-size:9px;text-align:center}@media print{body{background:#fff}.page{width:auto;min-height:0;margin:0;box-shadow:none;padding:0}}@media screen{.page{box-shadow:0 8px 30px #0001}}`;
   const win=window.open('','_blank');
   if(!win)return toast('O navegador bloqueou a nova janela. Libere pop-ups para imprimir o relatorio.',true);
-  win.document.open();win.document.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Um Quarto - Relatorio '+month+'</title><style>'+css+'</style></head><body><div style="text-align:center;padding:15px;font:13px Arial" class="print-actions"><button onclick="window.print()" style="background:#11a995;border:0;color:white;border-radius:9px;padding:12px 20px;cursor:pointer">Salvar / imprimir PDF</button> <span>Escolha "Salvar como PDF" na janela de impressao.</span></div>'+pages+'<style>@media print{.print-actions{display:none!important}}</style></body></html>');win.document.close();
+  win.document.open();win.document.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Um Quarto - Relatorio '+esc(monthName)+'</title><style>'+css+'</style></head><body><div style="text-align:center;padding:15px;font:13px Arial" class="print-actions"><button onclick="window.print()" style="background:#11a995;border:0;color:white;border-radius:9px;padding:12px 20px;cursor:pointer">Salvar / imprimir PDF</button> <span>Escolha "Salvar como PDF" na janela de impressao.</span></div>'+pages+'<style>@media print{.print-actions{display:none!important}}</style></body></html>');win.document.close();
   toast('Relatorio preparado. Na nova aba, escolha Salvar / imprimir PDF.');
 }
+// V23 · seleção de competências, somente na interface local.
+document.addEventListener('change',e=>{
+ const el=e.target,kind=el.dataset.periodMonth||el.dataset.periodYear;
+ if(!kind||!['lesson','finance'].includes(kind)||(kind==='finance'&&!financeViewer()))return;
+ state[`${kind}PeriodOpen`]=true;
+ if(el.dataset.periodYear){state[`${kind}PeriodYear`]=Number(el.value);render();return;}
+ const keys=new Set(uqPeriodKeys(kind));if(el.checked)keys.add(el.value);else keys.delete(el.value);
+ state[`${kind}PeriodYear`]=Number(el.value.slice(0,4));uqSetPeriodMonths(kind,[...keys]);
+ const next=[...document.querySelectorAll(`[data-period-month="${kind}"]`)].find(x=>x.value===el.value);next?.focus({preventScroll:true});
+});
+document.addEventListener('click',e=>{
+ const summary=e.target.closest('[data-period-picker]>summary');if(summary){const d=summary.parentElement;state[`${d.dataset.periodPicker}PeriodOpen`]=!d.open;return;}
+ const b=e.target.closest('[data-period-year-step],[data-period-shortcut],[data-period-remove],[data-period-done]');if(!b)return;
+ const kind=b.dataset.kind||b.dataset.periodDone;if(!['lesson','finance'].includes(kind)||(kind==='finance'&&!financeViewer()))return;
+ if(b.dataset.periodDone){state[`${kind}PeriodOpen`]=false;render();return;}
+ if(b.dataset.periodYearStep){const y=Number(b.closest('.uq-month-year').querySelector('select').value);state[`${kind}PeriodYear`]=y+Number(b.dataset.periodYearStep);state[`${kind}PeriodOpen`]=true;render();return;}
+ if(b.dataset.periodRemove){uqSetPeriodMonths(kind,uqPeriodKeys(kind).filter(k=>k!==b.dataset.periodRemove));return;}
+ const shortcut=b.dataset.periodShortcut,now=new Date(),year=Number(b.closest('.uq-month-panel').querySelector('select').value);let keys=[];
+ if(shortcut==='year')keys=Array.from({length:12},(_,i)=>`${year}-${String(i+1).padStart(2,'0')}`);
+ else if(shortcut!=='all'){keys=Array.from({length:Number(shortcut)},(_,i)=>uqPeriodKey(new Date(now.getFullYear(),now.getMonth()-i,1)));state[`${kind}PeriodYear`]=now.getFullYear();}
+ state[`${kind}PeriodOpen`]=true;uqSetPeriodMonths(kind,keys);
+});
 // Eventos independentes: a selecao altera SOMENTE o filtro local, nunca o banco de dados.
 document.addEventListener('change',e=>{
   const inp=e.target.closest('input[data-multi-student]');if(!inp)return;
